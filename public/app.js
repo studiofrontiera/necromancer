@@ -62,6 +62,26 @@ function renderAutopsy() {
   document.querySelectorAll("#tiles b").forEach((b) => { const v = Number(b.dataset.v); let n = 0; const step = Math.max(1, Math.ceil(v / 18)); const iv = setInterval(() => { n = Math.min(v, n + step); b.textContent = n; if (n >= v) clearInterval(iv); }, 30); });
 }
 
+// Highlight and scroll to a 1-based line number inside a textarea.
+function scrollToLine(ta, lineNo) {
+  const lines = ta.value.split("\n");
+  const target = Math.max(1, Math.min(lineNo, lines.length));
+  const start = lines.slice(0, target - 1).reduce((n, l) => n + l.length + 1, 0);
+  const end = start + lines[target - 1].length;
+  ta.focus();
+  ta.setSelectionRange(start, end);
+  // Scroll the textarea to the selected line by using a temporary clone to
+  // measure the pixel height of the preceding text.
+  const style = getComputedStyle(ta);
+  const mirror = document.createElement("div");
+  mirror.style.cssText = `position:absolute;visibility:hidden;overflow:auto;white-space:pre-wrap;word-wrap:break-word;width:${ta.clientWidth}px;padding:${style.padding};font:${style.font};line-height:${style.lineHeight};border:${style.border};box-sizing:${style.boxSizing}`;
+  mirror.textContent = ta.value.slice(0, start);
+  document.body.appendChild(mirror);
+  const offset = mirror.scrollHeight;
+  document.body.removeChild(mirror);
+  ta.scrollTop = Math.max(0, offset - ta.clientHeight / 2);
+}
+
 function renderSkeleton() {
   const { nodes, edges, rules, constants } = last.sk;
   // layered layout: depth = shortest call distance from the entry paragraph
@@ -105,7 +125,8 @@ function renderSkeleton() {
   $("params").innerHTML = constants.length ? `<span class="note" style="margin:0 6px 0 0">Hard-coded parameters:</span>` + constants.slice(0, 12).map((c) => `<span class="chip" title="used in ${c.uses} rule(s)">${esc(c.value)}</span>`).join("") : "";
   const consts = new Set(constants.map((c) => c.value));
   const mark = (s) => esc(s).replace(/(^|[\s(−×÷+])(\d[\d.]*)(?=$|[\s),])/g, (m, a, n) => (consts.has(n) ? `${a}<span class="k">${n}</span>` : m));
-  $("rules").innerHTML = rules.map((r) => `<div class="rule" data-p="${esc(r.para)}"><span class="l">L${r.line}</span><div>${r.when.map((w) => `<span class="when">IF ${mark(w)}</span>`).join("")}<div>${mark(r.then)}</div></div></div>`).join("") || `<div class="note">No calculations found.</div>`;
+  $("rules").innerHTML = rules.map((r) => `<div class="rule" data-p="${esc(r.para)}" data-line="${r.line}" style="cursor:pointer"><span class="l">L${r.line}</span><div>${r.when.map((w) => `<span class="when">IF ${mark(w)}</span>`).join("")}<div>${mark(r.then)}</div></div></div>`).join("") || `<div class="note">No calculations found.</div>`;
+  document.querySelectorAll(".rule[data-line]").forEach((el) => (el.onclick = () => scrollToLine($("src"), Number(el.dataset.line))));
 }
 function highlight(id) {
   document.querySelectorAll(".rule").forEach((r) => r.classList.toggle("hl", r.dataset.p === id));
