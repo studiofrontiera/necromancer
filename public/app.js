@@ -50,6 +50,7 @@ function raise() {
   last = { program, res, sk };
   $("flash").classList.remove("go"); void $("flash").offsetWidth; $("flash").classList.add("go");
   const steps = [["autopsy", renderAutopsy], ["skeleton", renderSkeleton], ["living", renderCode], ["proof", renderProof]];
+  if (window.innerWidth < 980) setTimeout(() => $("autopsy").scrollIntoView({ behavior: "smooth", block: "start" }), 400);
   steps.forEach(([id, fn], k) => setTimeout(() => { fn(); const el = $(id); el.classList.remove("hidden"); el.classList.remove("reveal"); void el.offsetWidth; el.classList.add("reveal"); }, 180 + k * 420));
 }
 
@@ -57,6 +58,7 @@ function renderAutopsy() {
   const s = last.sk.stats;
   const t = [["lines", s.lines], ["paragraphs", s.paragraphs], ["data fields", s.fields], ["decisions", s.decisions], ["loops", s.loops], ["business rules", s.rules]];
   $("tiles").innerHTML = t.map(([k, v], i) => `<div class="tile ${i === 5 ? "g" : ""}"><b data-v="${v}">0</b><span>${k}</span></div>`).join("");
+  $("warn").innerHTML = last.program.warnings.length ? `<b style="color:var(--amber)">⚠ Needs a human:</b><br>` + last.program.warnings.map(esc).join("<br>") : "";
   document.querySelectorAll("#tiles b").forEach((b) => { const v = Number(b.dataset.v); let n = 0; const step = Math.max(1, Math.ceil(v / 18)); const iv = setInterval(() => { n = Math.min(v, n + step); b.textContent = n; if (n >= v) clearInterval(iv); }, 30); });
 }
 
@@ -140,7 +142,8 @@ function renderProof() {
     $("score").textContent = "–";
     $("scoreTxt").innerHTML = "No recording of this program's original run yet. Record it with the real compiler: <code>npm run golden</code> (GnuCOBOL). Meanwhile, run the resurrected code below.";
     $("cases").innerHTML = "";
-    $("tryIn").value = $("tryIn").value || "";
+    $("tryIn").value = "";
+    $("tryOut").innerHTML = `<span class="cap">Resurrected output</span>`;
     return;
   }
   let ok = 0;

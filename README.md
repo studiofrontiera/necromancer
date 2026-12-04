@@ -16,6 +16,9 @@ GnuCOBOL (cobc) ─► golden outputs ─► tests: resurrected == original, byt
 ## Why
 Banks, insurers and governments still run core calculations in COBOL, and the people who wrote it are retiring. Modernization fails when nobody can prove the new system behaves like the old one. Necromancer makes the logic visible and makes equivalence testable.
 
+## Why TypeScript (and what's next)
+Most bank modernization projects target **Java** or C#. Necromancer emits TypeScript first for one reason: it runs in the browser, so the proof (original vs resurrected, byte for byte) happens live in front of you with no server. The generator works from a language-neutral AST with an exact decimal runtime, so a **Java target (BigDecimal)** is the next output on the roadmap.
+
 ## What it supports today
 WORKING-STORAGE with PIC/VALUE/88-levels; DISPLAY, ACCEPT, MOVE, COMPUTE, ADD, SUBTRACT, MULTIPLY, DIVIDE (GIVING, REMAINDER, ROUNDED); IF/ELSE; EVALUATE; PERFORM (paragraph, THRU, TIMES, UNTIL, VARYING, inline); edited pictures. Anything else is reported with its line number, never guessed. Roadmap: tables (OCCURS), files, copybooks, intrinsic functions.
 
