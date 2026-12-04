@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Golden check on save",
+  "description": "When the engine changes, run the golden-master tests so no resurrection drifts from GnuCOBOL.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/**/*.ts"] },
+  "then": { "type": "askAgent", "prompt": "The Necromancer engine changed. Run `npm test`. If a golden test fails, fix the engine, never edit samples/golden.json by hand. Then run `npm run build`." }
+}
