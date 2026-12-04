@@ -1,0 +1,23 @@
+{
+  "name": "necromancer",
+  "version": "1.0.0",
+  "description": "Raise dead COBOL: parse it, draw its skeleton, extract business rules, resurrect it as TypeScript and prove the behaviour is identical.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "node --import tsx scripts/build.ts",
+    "golden": "node --import tsx scripts/golden.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "fast-check": "^4.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

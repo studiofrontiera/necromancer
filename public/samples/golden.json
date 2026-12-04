@@ -1,0 +1,341 @@
+{
+ "compiler": "cobc (GnuCOBOL) 3.1.2.0",
+ "recordedAt": "2026-12-04T12:20:38.176Z",
+ "programs": {
+  "payroll": [
+   {
+    "input": [
+     "ANA TORRES",
+     "46.5",
+     "18.75"
+    ],
+    "output": [
+     "EMPLOYEE : ANA TORRES          ",
+     "HOURS    : 046.5  OVERTIME: 006.5",
+     "GROSS    :        $932.81",
+     "TAX      :         $93.28",
+     "NET PAY  :        $839.53"
+    ]
+   },
+   {
+    "input": [
+     "JOHN SMITH",
+     "40",
+     "25.00"
+    ],
+    "output": [
+     "EMPLOYEE : JOHN SMITH          ",
+     "HOURS    : 040.0  OVERTIME: 000.0",
+     "GROSS    :      $1,000.00",
+     "TAX      :        $100.00",
+     "NET PAY  :        $900.00"
+    ]
+   },
+   {
+    "input": [
+     "MARIA GONZALEZ-OYARZUN",
+     "62.5",
+     "95.40"
+    ],
+    "output": [
+     "EMPLOYEE : MARIA GONZALEZ-OYARZ",
+     "HOURS    : 062.5  OVERTIME: 022.5",
+     "GROSS    :      $7,035.75",
+     "TAX      :      $1,758.94",
+     "NET PAY  :      $5,276.81"
+    ]
+   },
+   {
+    "input": [
+     "PEDRO",
+     "12",
+     "8.33"
+    ],
+    "output": [
+     "EMPLOYEE : PEDRO               ",
+     "HOURS    : 012.0  OVERTIME: 000.0",
+     "GROSS    :         $99.96",
+     "TAX      :          $0.00",
+     "NET PAY  :         $99.96"
+    ]
+   },
+   {
+    "input": [
+     "ZERO HOURS",
+     "0",
+     "15"
+    ],
+    "output": [
+     "EMPLOYEE : ZERO HOURS          ",
+     "HOURS    : 000.0  OVERTIME: 000.0",
+     "GROSS    :          $0.00",
+     "TAX      :          $0.00",
+     "NET PAY  :          $0.00"
+    ]
+   }
+  ],
+  "loan": [
+   {
+    "input": [
+     "10000",
+     "12.5",
+     "900"
+    ],
+    "output": [
+     "MONTH      INTEREST        BALANCE",
+     "  1          104.17       9,204.17",
+     "  2           95.88       8,400.05",
+     "  3           87.50       7,587.55",
+     " 12            8.08           0.00",
+     "TOTAL INTEREST:         683.42",
+     "MONTHS        :  12"
+    ]
+   },
+   {
+    "input": [
+     "250000",
+     "6.75",
+     "2500"
+    ],
+    "output": [
+     "MONTH      INTEREST        BALANCE",
+     "  1        1,406.25     248,906.25",
+     "  2        1,400.10     247,806.35",
+     "  3        1,393.91     246,700.26",
+     "148            5.30           0.00",
+     "TOTAL INTEREST:     118,446.76",
+     "MONTHS        : 148"
+    ]
+   },
+   {
+    "input": [
+     "5000",
+     "0",
+     "1000"
+    ],
+    "output": [
+     "MONTH      INTEREST        BALANCE",
+     "  1            0.00       4,000.00",
+     "  2            0.00       3,000.00",
+     "  3            0.00       2,000.00",
+     "  5            0.00           0.00",
+     "TOTAL INTEREST:           0.00",
+     "MONTHS        :   5"
+    ]
+   },
+   {
+    "input": [
+     "120000",
+     "24.9",
+     "3000"
+    ],
+    "output": [
+     "MONTH      INTEREST        BALANCE",
+     "  1        2,490.00     119,490.00",
+     "  2        2,479.42     118,969.42",
+     "  3        2,468.62     118,438.04",
+     " 87           17.11           0.00",
+     "TOTAL INTEREST:     138,841.66",
+     "MONTHS        :  87"
+    ]
+   }
+  ],
+  "invoice": [
+   {
+    "input": [
+     "B",
+     "2",
+     "3",
+     "45000",
+     "10",
+     "1250.50"
+    ],
+    "output": [
+     "SUBTOTAL       147,505.00",
+     "DISCOUNT 10%      14,750.50",
+     "IVA 19%         25,223.36",
+     "TOTAL          157,977.86"
+    ]
+   },
+   {
+    "input": [
+     "A",
+     "1",
+     "7",
+     "19990"
+    ],
+    "output": [
+     "SUBTOTAL       139,930.00",
+     "DISCOUNT 15%      20,989.50",
+     "IVA 19%         22,598.70",
+     "TOTAL          141,539.20"
+    ]
+   },
+   {
+    "input": [
+     "C",
+     "3",
+     "100",
+     "4990",
+     "1",
+     "650000",
+     "12",
+     "0.99"
+    ],
+    "output": [
+     "SUBTOTAL     1,149,011.88",
+     "DISCOUNT 05%      57,450.59",
+     "IVA 19%        207,396.65",
+     "TOTAL        1,298,957.94"
+    ]
+   },
+   {
+    "input": [
+     "B",
+     "1",
+     "1",
+     "999.99"
+    ],
+    "output": [
+     "SUBTOTAL           999.99",
+     "DISCOUNT 00%           0.00",
+     "IVA 19%            190.00",
+     "TOTAL            1,189.99"
+    ]
+   }
+  ],
+  "bank": [
+   {
+    "input": [
+     "100",
+     "DEP",
+     "50.25",
+     "WDR",
+     "200",
+     "XYZ",
+     "WDR",
+     "10",
+     "END"
+    ],
+    "output": [
+     "OVERDRAFT FEE APPLIED, BALANCE -000000084.75",
+     "REJECTED CODE: XYZ",
+     "OVERDRAFT FEE APPLIED, BALANCE -000000129.75",
+     "TRANSACTIONS : 0003",
+     "FEES CHARGED : 00070.00",
+     "FINAL BALANCE: -        129.75"
+    ]
+   },
+   {
+    "input": [
+     "0",
+     "END"
+    ],
+    "output": [
+     "TRANSACTIONS : 0000",
+     "FEES CHARGED : 00000.00",
+     "FINAL BALANCE:            0.00"
+    ]
+   },
+   {
+    "input": [
+     "-50",
+     "DEP",
+     "20",
+     "WDR",
+     "5",
+     "DEP",
+     "1000000",
+     "END"
+    ],
+    "output": [
+     "OVERDRAFT FEE APPLIED, BALANCE -000000070.00",
+     "TRANSACTIONS : 0003",
+     "FEES CHARGED : 00035.00",
+     "FINAL BALANCE:      999,930.00"
+    ]
+   },
+   {
+    "input": [
+     "1500.75",
+     "WDR",
+     "1500.75",
+     "WDR",
+     "0.01",
+     "END"
+    ],
+    "output": [
+     "OVERDRAFT FEE APPLIED, BALANCE -000000035.01",
+     "TRANSACTIONS : 0002",
+     "FEES CHARGED : 00035.00",
+     "FINAL BALANCE: -         35.01"
+    ]
+   }
+  ],
+  "torture": [
+   {
+    "input": [
+     "23",
+     "B"
+    ],
+    "output": [
+     "LOOPED 0023",
+     "Q=0003 R=0002",
+     "N/3=0007",
+     "T=000.88 S=-00007.50",
+     "PASSED",
+     "BRANCH 1",
+     "TWO DIGITS",
+     "ACC=000025",
+     "-  7.50|   7.50CR|*****14.00|    -7|",
+     "TRUNC=234567",
+     "S=-00107.50",
+     "IN P1",
+     "IN P2"
+    ]
+   },
+   {
+    "input": [
+     "5",
+     "F"
+    ],
+    "output": [
+     "LOOPED 0005",
+     "Q=0000 R=0005",
+     "N/3=0001",
+     "T=000.13 S=-00007.50",
+     "NOT PASSED",
+     "SMALL",
+     "ONE DIGIT",
+     "ACC=000025",
+     "-  7.50|   7.50CR|******2.00|    -7|",
+     "TRUNC=234567",
+     "S=-00107.50",
+     "IN P1",
+     "IN P2"
+    ]
+   },
+   {
+    "input": [
+     "120",
+     "Z"
+    ],
+    "output": [
+     "LOOPED 0120",
+     "Q=0017 R=0001",
+     "N/3=0040",
+     "T=005.00 S=-00007.50",
+     "NOT PASSED",
+     "BRANCH 1",
+     "TWO DIGITS",
+     "ACC=000025",
+     "-  7.50|   7.50CR|*****80.00|    -7|",
+     "TRUNC=234567",
+     "S=-00107.50",
+     "IN P1",
+     "IN P2"
+    ]
+   }
+  ]
+ }
+}
